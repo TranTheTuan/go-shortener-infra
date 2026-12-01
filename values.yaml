@@ -77,7 +77,7 @@ keycloak:
   issuer: "https://auth.tonytran.xyz/realms/nine-realms"
   # JWKS_URL: endpoint certs IN-CLUSTER (host nội bộ + path chuẩn của Keycloak).
   # Thêm port của service nếu khác 80.
-  jwksURL: "http://keycloak-keycloakx-http.keycloak.svc.cluster.local/realms/nine-realms/protocol/openid-connect/certs"
+  jwksURL: "http://keycloak-keycloakx-http.default.svc.cluster.local/realms/nine-realms/protocol/openid-connect/certs"
   # CLIENT_ID: client mong đợi; token phải có trong `aud` hoặc `azp`. Rỗng = bỏ qua.
   clientID: "go-shortener"
 # Daily link quota (tiền tố QUOTA_; hạn mức tạo link/ngày cho mỗi user)

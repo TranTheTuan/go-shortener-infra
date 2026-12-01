@@ -1,0 +1,24 @@
+# ArgoCD Application for go-shortener. Apply once from a machine with cluster access:
+#   kubectl apply -f application.yaml
+# (or create the same Application in the ArgoCD UI).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: go-shortener
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/TranTheTuan/go-shortener-infra.git
+    targetRevision: main
+    path: .
+    helm:
+      valueFiles:
+      - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
