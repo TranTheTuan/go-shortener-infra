@@ -4,11 +4,11 @@ metadata:
   name: {{ .Release.Name }}-ingress
   namespace: default
   annotations:
-    # nginx.ingress.kubernetes.io/limit-connections: "5"
-    nginx.ingress.kubernetes.io/limit-rps: "2000"
-    nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
+    # Rate limit (formerly nginx limit-rps/limit-burst-multiplier), see templates/middleware-ratelimit.yaml.
+    # Traefik references a CRD middleware as <namespace>-<name>@kubernetescrd.
+    traefik.ingress.kubernetes.io/router.middlewares: default-{{ .Release.Name }}-ratelimit@kubernetescrd
 spec:
-  ingressClassName: nginx
+  ingressClassName: {{ .Values.ingress.className }}
   rules:
   - host: {{ .Values.ingress.host }}
     http:

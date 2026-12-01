@@ -3,7 +3,13 @@ image:
   repository: 22009988/go-shortener
   tag: sha-b890388
 ingress:
+  # The k3s cluster's ingress controller is Traefik (LoadBalancer 192.168.1.200).
+  className: traefik
   host: go-short.tonytran.xyz
+  # Requests per second per client (CF-Connecting-IP), and the burst allowed above it.
+  rateLimit:
+    average: 2000
+    burst: 10000
 # Application
 # Tương ứng biến ENV (development | production)
 env: production
